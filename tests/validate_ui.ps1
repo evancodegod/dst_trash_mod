@@ -9,13 +9,41 @@ foreach ($path in @($uiPath, $mainPath)) {
 
 $ui = Get-Content -Raw $uiPath
 $main = Get-Content -Raw $mainPath
-foreach ($requiredText in @('Install', 'widgets/controls', 'ShowCraftingAndInventory', 'HideCraftingAndInventory', 'ANCHOR_LEFT', 'ANCHOR_BOTTOM', 'refreshhudsize', 'trash_slot_item_dirty', 'NATIVE_SLOT_SIZE', 'NATIVE_SLOT_SCALE', 'slot_edge', 'SetScale(NATIVE_SLOT_SCALE)', 'SetPosition(slot_edge * 0.5, slot_edge * 0.5, 0)')) {
+foreach ($requiredText in @(
+    'Install',
+    'widgets/controls',
+    'ShowCraftingAndInventory',
+    'HideCraftingAndInventory',
+    'ANCHOR_LEFT',
+    'ANCHOR_BOTTOM',
+    'refreshhudsize',
+    'trash_slot_item_dirty',
+    'widgets/threeslice',
+    'inventory_corner.tex',
+    'inventory_filler.tex',
+    'NATIVE_SLOT_SIZE',
+    'NATIVE_SLOT_SCALE',
+    'TRASH_FRAME_SIDE_PADDING',
+    'TRASH_FRAME_WIDTH',
+    'TRASH_FRAME_HEIGHT',
+    'TRASH_HUD_INSET',
+    'Flow(TRASH_FRAME_WIDTH, TRASH_FRAME_HEIGHT, true)',
+    'controls.trashSlotFrame',
+    'frame:SetClickable(false)',
+    'SetPosition(TRASH_FRAME_WIDTH * 0.5, TRASH_FRAME_HEIGHT * 0.5, 0)',
+    'root:SetPosition(TRASH_HUD_INSET, TRASH_HUD_INSET, 0)',
+    'trashSlotFrame:Show()',
+    'trashSlotFrame:Hide()'
+)) {
     if (($ui + $main) -notmatch [regex]::Escape($requiredText)) {
         throw "UI integration is missing: $requiredText"
     }
 }
 if ($ui -match 'SetPosition\(56, 58, 0\)') {
-    throw 'UI integration must position the slot from the scaled native slot edge.'
+    throw 'UI integration must not use the old hard-coded corner position.'
+}
+if ($ui -match 'SetPosition\(slot_edge \* 0\.5, slot_edge \* 0\.5, 0\)') {
+    throw 'UI integration must center the slot inside the wooden frame.'
 }
 if ($ui -match 'widgets/inventorybar|inventory\.maxslots|AddEquipSlot') {
     throw 'UI integration must not modify the vanilla inventory layout.'
