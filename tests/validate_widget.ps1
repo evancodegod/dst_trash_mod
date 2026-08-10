@@ -1,0 +1,17 @@
+$modRoot = Split-Path -Parent $PSScriptRoot
+$widgetPath = Join-Path $modRoot 'scripts/widgets/trashslot.lua'
+if (-not (Test-Path -LiteralPath $widgetPath -PathType Leaf)) {
+    throw 'Missing scripts/widgets/trashslot.lua'
+}
+
+$widget = Get-Content -Raw $widgetPath
+foreach ($requiredText in @('ItemSlot', 'ItemTile', 'inv_slot.tex', 'SetItem', 'ClearItem', 'OnControl', 'GetActiveItem')) {
+    if ($widget -notmatch [regex]::Escape($requiredText)) {
+        throw "Trash slot widget is missing: $requiredText"
+    }
+}
+if ($widget -match 'images/.*trash|Asset\(') {
+    throw 'The widget must reuse native DST textures instead of adding a custom image asset.'
+}
+
+Write-Output 'Widget validation passed.'
