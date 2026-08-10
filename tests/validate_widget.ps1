@@ -13,5 +13,8 @@ foreach ($requiredText in @('ItemSlot', 'ItemTile', 'inv_slot.tex', 'SetItem', '
 if ($widget -match 'images/.*trash|Asset\(') {
     throw 'The widget must reuse native DST textures instead of adding a custom image asset.'
 }
+if ($widget -match 'SetHoverText') {
+    throw 'The trash slot must not create hover text.'
+}
 
 Write-Output 'Widget validation passed.'

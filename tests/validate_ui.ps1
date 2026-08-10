@@ -9,10 +9,13 @@ foreach ($path in @($uiPath, $mainPath)) {
 
 $ui = Get-Content -Raw $uiPath
 $main = Get-Content -Raw $mainPath
-foreach ($requiredText in @('Install', 'widgets/controls', 'ShowCraftingAndInventory', 'HideCraftingAndInventory', 'ANCHOR_LEFT', 'ANCHOR_BOTTOM', 'refreshhudsize', 'trash_slot_item_dirty')) {
+foreach ($requiredText in @('Install', 'widgets/controls', 'ShowCraftingAndInventory', 'HideCraftingAndInventory', 'ANCHOR_LEFT', 'ANCHOR_BOTTOM', 'refreshhudsize', 'trash_slot_item_dirty', 'NATIVE_SLOT_SIZE', 'NATIVE_SLOT_SCALE', 'slot_edge', 'SetScale(NATIVE_SLOT_SCALE)', 'SetPosition(slot_edge * 0.5, slot_edge * 0.5, 0)')) {
     if (($ui + $main) -notmatch [regex]::Escape($requiredText)) {
         throw "UI integration is missing: $requiredText"
     }
+}
+if ($ui -match 'SetPosition\(56, 58, 0\)') {
+    throw 'UI integration must position the slot from the scaled native slot edge.'
 }
 if ($ui -match 'widgets/inventorybar|inventory\.maxslots|AddEquipSlot') {
     throw 'UI integration must not modify the vanilla inventory layout.'
