@@ -2,6 +2,8 @@ local Widget = require "widgets/widget"
 local TrashSlotWidget = require "widgets/trashslot"
 
 local TrashSlotUI = {}
+local NATIVE_SLOT_SIZE = 68
+local NATIVE_SLOT_SCALE = 0.6
 
 local function GetReplicaItem(controls)
     local owner = controls.owner
@@ -57,7 +59,9 @@ local function InstallOnControls(controls, client)
     controls.trashSlot = root:AddChild(
         TrashSlotWidget(controls.owner, client.Place, client.Take)
     )
-    controls.trashSlot:SetPosition(56, 58, 0)
+    local slot_edge = NATIVE_SLOT_SIZE * NATIVE_SLOT_SCALE
+    controls.trashSlot:SetScale(NATIVE_SLOT_SCALE)
+    controls.trashSlot:SetPosition(slot_edge * 0.5, slot_edge * 0.5, 0)
     controls.trashSlotVisible = false
     controls.trashSlot:Hide()
 

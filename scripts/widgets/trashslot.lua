@@ -9,7 +9,6 @@ local TrashSlot = Class(ItemSlot, function(self, owner, onPlace, onTake)
     self.item = nil
 
     self:SetClickable(true)
-    self:SetHoverText("Trash Slot\nReplacing or closing the inventory destroys the item.")
 end)
 
 function TrashSlot:SetItem(item)
