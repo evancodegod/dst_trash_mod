@@ -52,6 +52,8 @@ root:SetPosition(TRASH_HUD_INSET, TRASH_HUD_INSET, 0)
 
 The frame is added before the clickable slot so it renders behind the slot. The existing proportional root scale and HUD-size refresh remain unchanged; the inset and frame dimensions therefore follow the user's HUD scale.
 
+Store the frame as `controls.trashSlotFrame`, hide it with the slot during installation, show it in `ShowTrashSlot`, and hide it in `HideTrashSlot`. This keeps the frame visible only while the inventory HUD is open.
+
 ## Alternatives considered
 
 - **Stretch `inventory_bg.tex` around the slot:** simpler but distorts a long horizontal bar texture when reduced to one slot.
