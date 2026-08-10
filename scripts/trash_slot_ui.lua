@@ -1,9 +1,14 @@
 local Widget = require "widgets/widget"
+local ThreeSlice = require "widgets/threeslice"
 local TrashSlotWidget = require "widgets/trashslot"
 
 local TrashSlotUI = {}
 local NATIVE_SLOT_SIZE = 68
 local NATIVE_SLOT_SCALE = 0.6
+local TRASH_FRAME_SIDE_PADDING = 29
+local TRASH_FRAME_WIDTH = NATIVE_SLOT_SIZE + TRASH_FRAME_SIDE_PADDING * 2
+local TRASH_FRAME_HEIGHT = 150
+local TRASH_HUD_INSET = 16
 
 local function GetReplicaItem(controls)
     local owner = controls.owner
@@ -26,6 +31,7 @@ local function ShowTrashSlot(controls)
     end
 
     controls.trashSlotVisible = true
+    controls.trashSlotFrame:Show()
     controls.trashSlot:Show()
     controls.trashSlotRoot:MoveToFront()
     RefreshItem(controls)
@@ -39,6 +45,7 @@ local function HideTrashSlot(controls, client)
     client.Clear()
     controls.trashSlotVisible = false
     controls.trashSlot:ClearItem()
+    controls.trashSlotFrame:Hide()
     controls.trashSlot:Hide()
 end
 
@@ -56,13 +63,24 @@ local function InstallOnControls(controls, client)
     root:SetScale(TheFrontEnd:GetHUDScale())
 
     controls.trashSlotRoot = root
+    local frame = root:AddChild(
+        ThreeSlice("images/hud.xml", "inventory_corner.tex", "inventory_filler.tex")
+    )
+    frame:Flow(TRASH_FRAME_WIDTH, TRASH_FRAME_HEIGHT, true)
+    frame:SetScale(NATIVE_SLOT_SCALE)
+    frame:SetPosition(TRASH_FRAME_WIDTH * 0.5, TRASH_FRAME_HEIGHT * 0.5, 0)
+    frame:SetClickable(false)
+    frame:MoveToBack()
+    controls.trashSlotFrame = frame
+
     controls.trashSlot = root:AddChild(
         TrashSlotWidget(controls.owner, client.Place, client.Take)
     )
-    local slot_edge = NATIVE_SLOT_SIZE * NATIVE_SLOT_SCALE
     controls.trashSlot:SetScale(NATIVE_SLOT_SCALE)
-    controls.trashSlot:SetPosition(slot_edge * 0.5, slot_edge * 0.5, 0)
+    controls.trashSlot:SetPosition(TRASH_FRAME_WIDTH * 0.5, TRASH_FRAME_HEIGHT * 0.5, 0)
+    root:SetPosition(TRASH_HUD_INSET, TRASH_HUD_INSET, 0)
     controls.trashSlotVisible = false
+    controls.trashSlotFrame:Hide()
     controls.trashSlot:Hide()
 
     local oldShow = controls.ShowCraftingAndInventory
