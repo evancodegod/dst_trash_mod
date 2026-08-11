@@ -25,6 +25,9 @@ foreach ($requiredText in @(
     'NATIVE_SLOT_SCALE',
     'TRASH_FRAME_SIDE_PADDING',
     'TRASH_FRAME_WIDTH',
+    'TRASH_FRAME_FILLER_ALLOWANCE',
+    'local TRASH_FRAME_FILLER_ALLOWANCE = 4',
+    'local TRASH_FRAME_WIDTH = NATIVE_SLOT_SIZE + TRASH_FRAME_SIDE_PADDING * 2 + TRASH_FRAME_FILLER_ALLOWANCE',
     'TRASH_FRAME_HEIGHT',
     'TRASH_FRAME_HEIGHT = NATIVE_SLOT_SIZE',
     'TRASH_SLOT_HIGHLIGHT_SCALE',
@@ -52,6 +55,9 @@ if ($ui -match 'SetPosition\(slot_edge \* 0\.5, slot_edge \* 0\.5, 0\)') {
 }
 if ($ui -match 'TRASH_FRAME_HEIGHT\s*=\s*150') {
     throw 'UI integration must use the native one-slot frame height.'
+}
+if ($ui -match 'local TRASH_FRAME_WIDTH = NATIVE_SLOT_SIZE \+ TRASH_FRAME_SIDE_PADDING \* 2(?:\r?\n|$)') {
+    throw 'UI integration must leave room for a ThreeSlice filler segment.'
 }
 if ($ui -match 'widgets/inventorybar|inventory\.maxslots|AddEquipSlot') {
     throw 'UI integration must not modify the vanilla inventory layout.'
