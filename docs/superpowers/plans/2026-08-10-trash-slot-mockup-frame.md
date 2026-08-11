@@ -29,7 +29,7 @@
 - Consumes: the existing UI validator and the current rotated four-piece frame source.
 - Produces: assertions for the native background shell, explicit dimensions, centering, layering, and removal of the old strip construction.
 
-- [ ] **Step 1: Require the approved shell construction**
+- [x] **Step 1: Require the approved shell construction**
 
 Replace the old frame-specific required strings with:
 
@@ -49,7 +49,7 @@ Replace the old frame-specific required strings with:
 
 Keep the existing lifecycle, hover, anchoring, native slot scale, and `controls.trashSlotFrame` assertions.
 
-- [ ] **Step 2: Reject the old rotated-strip frame**
+- [x] **Step 2: Reject the old rotated-strip frame**
 
 Add these checks after the required-text loop:
 
@@ -59,7 +59,7 @@ if ($ui -match 'inventory_corner\.tex|inventory_filler\.tex|CreateFramePiece|fra
 }
 ```
 
-- [ ] **Step 3: Run the focused validator and observe red**
+- [x] **Step 3: Run the focused validator and observe red**
 
 Run:
 
@@ -69,7 +69,7 @@ powershell -NoProfile -File .\tests\validate_ui.ps1
 
 Expected: the validator fails because the current source still uses `inventory_corner.tex`, `inventory_filler.tex`, and the old frame constants. Correct the assertions if it passes before production Lua is edited.
 
-- [ ] **Step 4: Commit the failing validator**
+- [x] **Step 4: Commit the failing validator**
 
 ```powershell
 git add tests/validate_ui.ps1
@@ -87,7 +87,7 @@ git commit -m "test: specify mockup-style native frame"
 - Consumes: `Widget`, `Image`, `TrashSlotWidget`, and the existing controls lifecycle.
 - Produces: a non-clickable `controls.trashSlotFrame` containing the native shell, with the interactive slot centered above it.
 
-- [ ] **Step 1: Replace the old constants and frame children**
+- [x] **Step 1: Replace the old constants and frame children**
 
 Replace the old border/size constants with:
 
@@ -119,7 +119,7 @@ controls.trashSlot:SetPosition(TRASH_FRAME_WIDTH * 0.5, TRASH_FRAME_HEIGHT * 0.5
 
 Do not change `TrashSlotWidget`, `ShowTrashSlot`, `HideTrashSlot`, the root anchor/inset, or the hover-front ordering.
 
-- [ ] **Step 2: Run focused validators and verify green**
+- [x] **Step 2: Run focused validators and verify green**
 
 Run:
 
@@ -130,7 +130,7 @@ powershell -NoProfile -File .\tests\validate_widget.ps1
 
 Expected: both exit 0 and print their validation-passed messages.
 
-- [ ] **Step 3: Commit the production change**
+- [x] **Step 3: Commit the production change**
 
 ```powershell
 git add scripts/trash_slot_ui.lua
@@ -148,7 +148,7 @@ git commit -m "fix: use native inventory shell for trash frame"
 - Consumes: the committed source and exact installed Trash Slot directory.
 - Produces: green source/installed validation and matching Lua hashes without touching Quick Stack.
 
-- [ ] **Step 1: Run the complete source validator**
+- [x] **Step 1: Run the complete source validator**
 
 Run:
 
@@ -158,7 +158,7 @@ powershell -NoProfile -File .\tests\validate_mod.ps1
 
 Expected: `Full Trash Slot validation passed.`.
 
-- [ ] **Step 2: Update only the standalone installed mod**
+- [x] **Step 2: Update only the standalone installed mod**
 
 Run:
 
@@ -177,7 +177,7 @@ Copy-Item -Path (Join-Path $sourceRoot '*') -Destination $target -Recurse -Force
 
 Expected: the standalone Trash Slot folder is updated and the Quick Stack folder is not a copy target.
 
-- [ ] **Step 3: Verify deployed hashes and installed validators**
+- [x] **Step 3: Verify deployed hashes and installed validators**
 
 Run:
 
@@ -195,7 +195,7 @@ powershell -NoProfile -File (Join-Path $target 'tests\validate_mod.ps1')
 
 Expected: matching hashes and `Full Trash Slot validation passed.`.
 
-- [ ] **Step 4: Record final state**
+- [x] **Step 4: Record final state**
 
 Run:
 
