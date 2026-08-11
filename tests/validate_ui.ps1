@@ -26,12 +26,17 @@ foreach ($requiredText in @(
     'TRASH_FRAME_SIDE_PADDING',
     'TRASH_FRAME_WIDTH',
     'TRASH_FRAME_HEIGHT',
+    'TRASH_FRAME_HEIGHT = NATIVE_SLOT_SIZE',
+    'TRASH_SLOT_HIGHLIGHT_SCALE',
     'TRASH_HUD_INSET',
     'Flow(TRASH_FRAME_WIDTH, TRASH_FRAME_HEIGHT, true)',
     'controls.trashSlotFrame',
+    'controls.trashSlot.base_scale = NATIVE_SLOT_SCALE',
+    'controls.trashSlot.highlight_scale = NATIVE_SLOT_SCALE * TRASH_SLOT_HIGHLIGHT_SCALE',
     'frame:SetClickable(false)',
     'SetPosition(TRASH_FRAME_WIDTH * 0.5, TRASH_FRAME_HEIGHT * 0.5, 0)',
     'root:SetPosition(TRASH_HUD_INSET, TRASH_HUD_INSET, 0)',
+    'controls.hover:MoveToFront()',
     'trashSlotFrame:Show()',
     'trashSlotFrame:Hide()'
 )) {
@@ -44,6 +49,9 @@ if ($ui -match 'SetPosition\(56, 58, 0\)') {
 }
 if ($ui -match 'SetPosition\(slot_edge \* 0\.5, slot_edge \* 0\.5, 0\)') {
     throw 'UI integration must center the slot inside the wooden frame.'
+}
+if ($ui -match 'TRASH_FRAME_HEIGHT\s*=\s*150') {
+    throw 'UI integration must use the native one-slot frame height.'
 }
 if ($ui -match 'widgets/inventorybar|inventory\.maxslots|AddEquipSlot') {
     throw 'UI integration must not modify the vanilla inventory layout.'
