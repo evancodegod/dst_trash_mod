@@ -18,26 +18,34 @@ foreach ($requiredText in @(
     'ANCHOR_BOTTOM',
     'refreshhudsize',
     'trash_slot_item_dirty',
-    'widgets/threeslice',
+    'widgets/image',
+    'TrashSlotFrame',
     'inventory_corner.tex',
     'inventory_filler.tex',
     'NATIVE_SLOT_SIZE',
     'NATIVE_SLOT_SCALE',
-    'TRASH_FRAME_SIDE_PADDING',
-    'TRASH_FRAME_WIDTH',
-    'TRASH_FRAME_FILLER_ALLOWANCE',
-    'local TRASH_FRAME_FILLER_ALLOWANCE = 4',
-    'local TRASH_FRAME_WIDTH = NATIVE_SLOT_SIZE + TRASH_FRAME_SIDE_PADDING * 2 + TRASH_FRAME_FILLER_ALLOWANCE',
-    'TRASH_FRAME_HEIGHT',
-    'TRASH_FRAME_HEIGHT = NATIVE_SLOT_SIZE',
+    'TRASH_FRAME_BORDER',
+    'local TRASH_FRAME_BORDER = 12',
+    'TRASH_FRAME_SIZE',
+    'local TRASH_FRAME_SIZE = NATIVE_SLOT_SIZE + TRASH_FRAME_BORDER * 2',
+    'local function CreateFramePiece',
+    'framePiece:SetClickable(false)',
+    'framePiece:ScaleToSize(TRASH_FRAME_BORDER, TRASH_FRAME_SIZE)',
+    'framePiece:SetRotation(rotation or 0)',
+    'local frame = root:AddChild(Widget("TrashSlotFrame"))',
+    'local left = CreateFramePiece(frame, "inventory_corner.tex", 0, false)',
+    'local right = CreateFramePiece(frame, "inventory_corner.tex", 0, true)',
+    'local top = CreateFramePiece(frame, "inventory_filler.tex", 90, false)',
+    'local bottom = CreateFramePiece(frame, "inventory_filler.tex", 90, true)',
     'TRASH_SLOT_HIGHLIGHT_SCALE',
     'TRASH_HUD_INSET',
-    'Flow(TRASH_FRAME_WIDTH, TRASH_FRAME_HEIGHT, true)',
     'controls.trashSlotFrame',
     'controls.trashSlot.base_scale = NATIVE_SLOT_SCALE',
     'controls.trashSlot.highlight_scale = NATIVE_SLOT_SCALE * TRASH_SLOT_HIGHLIGHT_SCALE',
     'frame:SetClickable(false)',
-    'SetPosition(TRASH_FRAME_WIDTH * 0.5, TRASH_FRAME_HEIGHT * 0.5, 0)',
+    'frame:SetScale(NATIVE_SLOT_SCALE)',
+    'frame:SetPosition(TRASH_FRAME_SIZE * 0.5, TRASH_FRAME_SIZE * 0.5, 0)',
+    'controls.trashSlot:SetPosition(TRASH_FRAME_SIZE * 0.5, TRASH_FRAME_SIZE * 0.5, 0)',
     'root:SetPosition(TRASH_HUD_INSET, TRASH_HUD_INSET, 0)',
     'controls.hover:MoveToFront()',
     'trashSlotFrame:Show()',
@@ -53,11 +61,11 @@ if ($ui -match 'SetPosition\(56, 58, 0\)') {
 if ($ui -match 'SetPosition\(slot_edge \* 0\.5, slot_edge \* 0\.5, 0\)') {
     throw 'UI integration must center the slot inside the wooden frame.'
 }
-if ($ui -match 'TRASH_FRAME_HEIGHT\s*=\s*150') {
-    throw 'UI integration must use the native one-slot frame height.'
+if ($ui -match 'widgets/threeslice|ThreeSlice\(') {
+    throw 'UI integration must use a compact four-piece frame instead of ThreeSlice.'
 }
-if ($ui -match 'local TRASH_FRAME_WIDTH = NATIVE_SLOT_SIZE \+ TRASH_FRAME_SIDE_PADDING \* 2(?:\r?\n|$)') {
-    throw 'UI integration must leave room for a ThreeSlice filler segment.'
+if ($ui -match 'TRASH_FRAME_SIDE_PADDING|TRASH_FRAME_FILLER_ALLOWANCE|TRASH_FRAME_WIDTH|TRASH_FRAME_HEIGHT') {
+    throw 'UI integration must not retain the old side-rail frame dimensions.'
 }
 if ($ui -match 'widgets/inventorybar|inventory\.maxslots|AddEquipSlot') {
     throw 'UI integration must not modify the vanilla inventory layout.'
