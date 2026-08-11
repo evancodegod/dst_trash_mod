@@ -34,6 +34,9 @@ local function ShowTrashSlot(controls)
     controls.trashSlotFrame:Show()
     controls.trashSlot:Show()
     controls.trashSlotRoot:MoveToFront()
+    if controls.mousefollow ~= nil then
+        controls.mousefollow:MoveToFront()
+    end
     if controls.hover ~= nil then
         controls.hover:MoveToFront()
     end
