@@ -32,11 +32,17 @@ foreach ($requiredText in @(
     'framePiece:SetClickable(false)',
     'framePiece:ScaleToSize(TRASH_FRAME_BORDER, TRASH_FRAME_SIZE)',
     'framePiece:SetRotation(rotation or 0)',
+    'local frameScale = framePiece:GetLooseScale()',
+    'framePiece:SetScale(-frameScale.x, frameScale.y, frameScale.z)',
     'local frame = root:AddChild(Widget("TrashSlotFrame"))',
     'local left = CreateFramePiece(frame, "inventory_corner.tex", 0, false)',
     'local right = CreateFramePiece(frame, "inventory_corner.tex", 0, true)',
     'local top = CreateFramePiece(frame, "inventory_filler.tex", 90, false)',
     'local bottom = CreateFramePiece(frame, "inventory_filler.tex", 90, true)',
+    'left:SetPosition(-frame_half + border_half, 0, 0)',
+    'right:SetPosition(frame_half - border_half, 0, 0)',
+    'top:SetPosition(0, frame_half - border_half, 0)',
+    'bottom:SetPosition(0, -frame_half + border_half, 0)',
     'TRASH_SLOT_HIGHLIGHT_SCALE',
     'TRASH_HUD_INSET',
     'controls.trashSlotFrame',
@@ -66,6 +72,9 @@ if ($ui -match 'widgets/threeslice|ThreeSlice\(') {
 }
 if ($ui -match 'TRASH_FRAME_SIDE_PADDING|TRASH_FRAME_FILLER_ALLOWANCE|TRASH_FRAME_WIDTH|TRASH_FRAME_HEIGHT') {
     throw 'UI integration must not retain the old side-rail frame dimensions.'
+}
+if ($ui -match 'framePiece:SetScale\(-1, 1, 1\)') {
+    throw 'Mirrored frame pieces must preserve their non-uniform ScaleToSize dimensions.'
 }
 if ($ui -match 'widgets/inventorybar|inventory\.maxslots|AddEquipSlot') {
     throw 'UI integration must not modify the vanilla inventory layout.'
