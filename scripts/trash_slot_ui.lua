@@ -5,8 +5,8 @@ local TrashSlotWidget = require "widgets/trashslot"
 local TrashSlotUI = {}
 local NATIVE_SLOT_SIZE = 68
 local NATIVE_SLOT_SCALE = 0.6
-local TRASH_FRAME_BORDER = 12
-local TRASH_FRAME_SIZE = NATIVE_SLOT_SIZE + TRASH_FRAME_BORDER * 2
+local TRASH_FRAME_WIDTH = 128
+local TRASH_FRAME_HEIGHT = 108
 local TRASH_SLOT_HIGHLIGHT_SCALE = 1.3
 local TRASH_HUD_INSET = 16
 
@@ -52,18 +52,6 @@ local function HideTrashSlot(controls, client)
     controls.trashSlot:Hide()
 end
 
-local function CreateFramePiece(parent, texture, rotation, mirror)
-    local framePiece = parent:AddChild(Image("images/hud.xml", texture))
-    framePiece:SetClickable(false)
-    framePiece:SetRotation(rotation or 0)
-    framePiece:ScaleToSize(TRASH_FRAME_BORDER, TRASH_FRAME_SIZE)
-    if mirror then
-        local frameScaleX, frameScaleY, frameScaleZ = framePiece:GetLooseScale()
-        framePiece:SetScale(-frameScaleX, frameScaleY, frameScaleZ)
-    end
-    return framePiece
-end
-
 local function InstallOnControls(controls, client)
     if controls.trashSlotInstalled then
         return
@@ -79,18 +67,12 @@ local function InstallOnControls(controls, client)
 
     controls.trashSlotRoot = root
     local frame = root:AddChild(Widget("TrashSlotFrame"))
-    local frame_half = TRASH_FRAME_SIZE * 0.5
-    local border_half = TRASH_FRAME_BORDER * 0.5
-    local left = CreateFramePiece(frame, "inventory_corner.tex", 0, false)
-    left:SetPosition(-frame_half + border_half, 0, 0)
-    local right = CreateFramePiece(frame, "inventory_corner.tex", 0, true)
-    right:SetPosition(frame_half - border_half, 0, 0)
-    local top = CreateFramePiece(frame, "inventory_filler.tex", 90, false)
-    top:SetPosition(0, frame_half - border_half, 0)
-    local bottom = CreateFramePiece(frame, "inventory_filler.tex", 90, true)
-    bottom:SetPosition(0, -frame_half + border_half, 0)
+    local frameBackground = frame:AddChild(Image("images/hud.xml", "inventory_bg.tex"))
+    frameBackground:ScaleToSize(TRASH_FRAME_WIDTH, TRASH_FRAME_HEIGHT)
+    frameBackground:SetClickable(false)
+    frameBackground:SetPosition(0, 0, 0)
     frame:SetScale(NATIVE_SLOT_SCALE)
-    frame:SetPosition(TRASH_FRAME_SIZE * 0.5, TRASH_FRAME_SIZE * 0.5, 0)
+    frame:SetPosition(TRASH_FRAME_WIDTH * 0.5, TRASH_FRAME_HEIGHT * 0.5, 0)
     frame:SetClickable(false)
     frame:MoveToBack()
     controls.trashSlotFrame = frame
@@ -101,7 +83,7 @@ local function InstallOnControls(controls, client)
     controls.trashSlot:SetScale(NATIVE_SLOT_SCALE)
     controls.trashSlot.base_scale = NATIVE_SLOT_SCALE
     controls.trashSlot.highlight_scale = NATIVE_SLOT_SCALE * TRASH_SLOT_HIGHLIGHT_SCALE
-    controls.trashSlot:SetPosition(TRASH_FRAME_SIZE * 0.5, TRASH_FRAME_SIZE * 0.5, 0)
+    controls.trashSlot:SetPosition(TRASH_FRAME_WIDTH * 0.5, TRASH_FRAME_HEIGHT * 0.5, 0)
     root:SetPosition(TRASH_HUD_INSET, TRASH_HUD_INSET, 0)
     controls.trashSlotVisible = false
     controls.trashSlotFrame:Hide()
