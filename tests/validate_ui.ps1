@@ -32,8 +32,8 @@ foreach ($requiredText in @(
     'framePiece:SetClickable(false)',
     'framePiece:ScaleToSize(TRASH_FRAME_BORDER, TRASH_FRAME_SIZE)',
     'framePiece:SetRotation(rotation or 0)',
-    'local frameScale = framePiece:GetLooseScale()',
-    'framePiece:SetScale(-frameScale.x, frameScale.y, frameScale.z)',
+    'local frameScaleX, frameScaleY, frameScaleZ = framePiece:GetLooseScale()',
+    'framePiece:SetScale(-frameScaleX, frameScaleY, frameScaleZ)',
     'local frame = root:AddChild(Widget("TrashSlotFrame"))',
     'local left = CreateFramePiece(frame, "inventory_corner.tex", 0, false)',
     'local right = CreateFramePiece(frame, "inventory_corner.tex", 0, true)',
@@ -75,6 +75,9 @@ if ($ui -match 'TRASH_FRAME_SIDE_PADDING|TRASH_FRAME_FILLER_ALLOWANCE|TRASH_FRAM
 }
 if ($ui -match 'framePiece:SetScale\(-1, 1, 1\)') {
     throw 'Mirrored frame pieces must preserve their non-uniform ScaleToSize dimensions.'
+}
+if ($ui -match 'local frameScale = framePiece:GetLooseScale\(\)|frameScale\.x|frameScale\.y|frameScale\.z') {
+    throw 'GetLooseScale must be handled as numeric X/Y/Z return values.'
 }
 if ($ui -match 'widgets/inventorybar|inventory\.maxslots|AddEquipSlot') {
     throw 'UI integration must not modify the vanilla inventory layout.'
