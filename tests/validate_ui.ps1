@@ -42,6 +42,7 @@ foreach ($requiredText in @(
     'frame:SetPosition(TRASH_FRAME_WIDTH * 0.5, TRASH_FRAME_HEIGHT * 0.5, 0)',
     'controls.trashSlot:SetPosition(TRASH_FRAME_WIDTH * 0.5, TRASH_FRAME_HEIGHT * 0.5, 0)',
     'root:SetPosition(TRASH_HUD_INSET, TRASH_HUD_INSET, 0)',
+    'controls.mousefollow:MoveToFront()',
     'controls.hover:MoveToFront()',
     'trashSlotFrame:Show()',
     'trashSlotFrame:Hide()'
@@ -61,6 +62,11 @@ if ($ui -match 'widgets/threeslice|ThreeSlice\(') {
 }
 if ($ui -match 'inventory_corner\.tex|inventory_filler\.tex|CreateFramePiece|framePiece:|TRASH_FRAME_BORDER|TRASH_FRAME_SIZE|GetLooseScale|SetRotation') {
     throw 'UI integration must use one native inventory-bar shell instead of rotated frame strips.'
+}
+$mousefollowMoveToFront = $ui.IndexOf('controls.mousefollow:MoveToFront()')
+$hoverMoveToFront = $ui.IndexOf('controls.hover:MoveToFront()')
+if ($mousefollowMoveToFront -lt 0 -or $hoverMoveToFront -lt $mousefollowMoveToFront) {
+    throw 'The picked-up item layer must move in front of the trash UI before text hover content.'
 }
 if ($ui -match 'widgets/inventorybar|inventory\.maxslots|AddEquipSlot') {
     throw 'UI integration must not modify the vanilla inventory layout.'
