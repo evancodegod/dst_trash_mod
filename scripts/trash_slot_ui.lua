@@ -58,7 +58,8 @@ local function CreateFramePiece(parent, texture, rotation, mirror)
     framePiece:SetRotation(rotation or 0)
     framePiece:ScaleToSize(TRASH_FRAME_BORDER, TRASH_FRAME_SIZE)
     if mirror then
-        framePiece:SetScale(-1, 1, 1)
+        local frameScale = framePiece:GetLooseScale()
+        framePiece:SetScale(-frameScale.x, frameScale.y, frameScale.z)
     end
     return framePiece
 end
