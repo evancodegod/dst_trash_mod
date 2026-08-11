@@ -30,7 +30,7 @@
 - Consumes: the existing UI validator and current `ThreeSlice` frame implementation.
 - Produces: assertions for the four native image pieces, compact frame constants, centering, and old-frame removal.
 
-- [ ] **Step 1: Require the compact frame construction**
+- [x] **Step 1: Require the compact frame construction**
 
 Add these entries to the existing UI required-text array:
 
@@ -52,7 +52,7 @@ Add these entries to the existing UI required-text array:
 'controls.trashSlot:SetPosition(TRASH_FRAME_SIZE * 0.5, TRASH_FRAME_SIZE * 0.5, 0)'
 ```
 
-- [ ] **Step 2: Reject the side-rail implementation and stale constants**
+- [x] **Step 2: Reject the side-rail implementation and stale constants**
 
 Add these checks after the required-text loop:
 
@@ -65,7 +65,7 @@ if ($ui -match 'TRASH_FRAME_SIDE_PADDING|TRASH_FRAME_FILLER_ALLOWANCE|TRASH_FRAM
 }
 ```
 
-- [ ] **Step 3: Run the focused validator and observe red**
+- [x] **Step 3: Run the focused validator and observe red**
 
 Run:
 
@@ -75,7 +75,7 @@ powershell -NoProfile -File .\tests\validate_ui.ps1
 
 Expected: `validate_ui.ps1` fails because the current source still imports and constructs `ThreeSlice`, and it does not define the compact frame pieces. Correct the assertions if it passes before production Lua is edited.
 
-- [ ] **Step 4: Commit the failing validator**
+- [x] **Step 4: Commit the failing validator**
 
 ```powershell
 git add tests/validate_ui.ps1
@@ -93,7 +93,7 @@ git commit -m "test: specify compact trash frame"
 - Consumes: `Widget`, `TrashSlotWidget`, the existing controls lifecycle, and native HUD atlas pieces.
 - Produces: `CreateFramePiece(parent, texture, rotation, mirror)` and a centered non-clickable `TrashSlotFrame` used by `controls.trashSlotFrame`.
 
-- [ ] **Step 1: Add the minimal native image implementation**
+- [x] **Step 1: Add the minimal native image implementation**
 
 Replace the `ThreeSlice` import and frame constants with:
 
@@ -124,7 +124,7 @@ end
 
 Construct the four pieces inside a `Widget("TrashSlotFrame")`, position them at the four border centers, and keep the frame at `NATIVE_SLOT_SCALE`. Put the frame behind the slot and center both at `TRASH_FRAME_SIZE * 0.5`.
 
-- [ ] **Step 2: Run focused validators and verify green**
+- [x] **Step 2: Run focused validators and verify green**
 
 Run:
 
@@ -135,7 +135,7 @@ powershell -NoProfile -File .\tests\validate_widget.ps1
 
 Expected: both exit 0 and print their validation-passed messages. If the UI validator fails, fix the source/test contract rather than weakening the assertions.
 
-- [ ] **Step 3: Commit the production change**
+- [x] **Step 3: Commit the production change**
 
 ```powershell
 git add scripts/trash_slot_ui.lua
@@ -153,7 +153,7 @@ git commit -m "fix: use compact native trash frame"
 - Consumes: the committed source and exact installed Trash Slot directory.
 - Produces: green source/installed validation and matching Lua hashes without touching Quick Stack.
 
-- [ ] **Step 1: Run the complete source validator**
+- [x] **Step 1: Run the complete source validator**
 
 Run:
 
@@ -164,7 +164,7 @@ git diff HEAD~2..HEAD --check
 
 Expected: the validator exits 0 with `Full Trash Slot validation passed.` and the diff check emits no output.
 
-- [ ] **Step 2: Confirm and update the exact installed folder**
+- [x] **Step 2: Confirm and update the exact installed folder**
 
 Run:
 
@@ -179,7 +179,7 @@ Copy-Item -Path (Join-Path $sourceRoot '*') -Destination $target -Recurse -Force
 
 Expected: only the standalone Trash Slot directory is updated; Quick Stack is not a copy target.
 
-- [ ] **Step 3: Verify deployed hashes and installed validators**
+- [x] **Step 3: Verify deployed hashes and installed validators**
 
 Run:
 
@@ -197,7 +197,7 @@ powershell -NoProfile -File (Join-Path $target 'tests\validate_mod.ps1')
 
 Expected: matching hashes and `Full Trash Slot validation passed.`.
 
-- [ ] **Step 4: Record final state**
+- [x] **Step 4: Record final state**
 
 Run:
 
