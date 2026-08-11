@@ -20,29 +20,18 @@ foreach ($requiredText in @(
     'trash_slot_item_dirty',
     'widgets/image',
     'TrashSlotFrame',
-    'inventory_corner.tex',
-    'inventory_filler.tex',
+    'inventory_bg.tex',
     'NATIVE_SLOT_SIZE',
     'NATIVE_SLOT_SCALE',
-    'TRASH_FRAME_BORDER',
-    'local TRASH_FRAME_BORDER = 12',
-    'TRASH_FRAME_SIZE',
-    'local TRASH_FRAME_SIZE = NATIVE_SLOT_SIZE + TRASH_FRAME_BORDER * 2',
-    'local function CreateFramePiece',
-    'framePiece:SetClickable(false)',
-    'framePiece:ScaleToSize(TRASH_FRAME_BORDER, TRASH_FRAME_SIZE)',
-    'framePiece:SetRotation(rotation or 0)',
-    'local frameScaleX, frameScaleY, frameScaleZ = framePiece:GetLooseScale()',
-    'framePiece:SetScale(-frameScaleX, frameScaleY, frameScaleZ)',
+    'TRASH_FRAME_WIDTH',
+    'local TRASH_FRAME_WIDTH = 128',
+    'TRASH_FRAME_HEIGHT',
+    'local TRASH_FRAME_HEIGHT = 108',
     'local frame = root:AddChild(Widget("TrashSlotFrame"))',
-    'local left = CreateFramePiece(frame, "inventory_corner.tex", 0, false)',
-    'local right = CreateFramePiece(frame, "inventory_corner.tex", 0, true)',
-    'local top = CreateFramePiece(frame, "inventory_filler.tex", 90, false)',
-    'local bottom = CreateFramePiece(frame, "inventory_filler.tex", 90, true)',
-    'left:SetPosition(-frame_half + border_half, 0, 0)',
-    'right:SetPosition(frame_half - border_half, 0, 0)',
-    'top:SetPosition(0, frame_half - border_half, 0)',
-    'bottom:SetPosition(0, -frame_half + border_half, 0)',
+    'local frameBackground = frame:AddChild(Image("images/hud.xml", "inventory_bg.tex"))',
+    'frameBackground:ScaleToSize(TRASH_FRAME_WIDTH, TRASH_FRAME_HEIGHT)',
+    'frameBackground:SetClickable(false)',
+    'frameBackground:SetPosition(0, 0, 0)',
     'TRASH_SLOT_HIGHLIGHT_SCALE',
     'TRASH_HUD_INSET',
     'controls.trashSlotFrame',
@@ -50,8 +39,8 @@ foreach ($requiredText in @(
     'controls.trashSlot.highlight_scale = NATIVE_SLOT_SCALE * TRASH_SLOT_HIGHLIGHT_SCALE',
     'frame:SetClickable(false)',
     'frame:SetScale(NATIVE_SLOT_SCALE)',
-    'frame:SetPosition(TRASH_FRAME_SIZE * 0.5, TRASH_FRAME_SIZE * 0.5, 0)',
-    'controls.trashSlot:SetPosition(TRASH_FRAME_SIZE * 0.5, TRASH_FRAME_SIZE * 0.5, 0)',
+    'frame:SetPosition(TRASH_FRAME_WIDTH * 0.5, TRASH_FRAME_HEIGHT * 0.5, 0)',
+    'controls.trashSlot:SetPosition(TRASH_FRAME_WIDTH * 0.5, TRASH_FRAME_HEIGHT * 0.5, 0)',
     'root:SetPosition(TRASH_HUD_INSET, TRASH_HUD_INSET, 0)',
     'controls.hover:MoveToFront()',
     'trashSlotFrame:Show()',
@@ -70,14 +59,8 @@ if ($ui -match 'SetPosition\(slot_edge \* 0\.5, slot_edge \* 0\.5, 0\)') {
 if ($ui -match 'widgets/threeslice|ThreeSlice\(') {
     throw 'UI integration must use a compact four-piece frame instead of ThreeSlice.'
 }
-if ($ui -match 'TRASH_FRAME_SIDE_PADDING|TRASH_FRAME_FILLER_ALLOWANCE|TRASH_FRAME_WIDTH|TRASH_FRAME_HEIGHT') {
-    throw 'UI integration must not retain the old side-rail frame dimensions.'
-}
-if ($ui -match 'framePiece:SetScale\(-1, 1, 1\)') {
-    throw 'Mirrored frame pieces must preserve their non-uniform ScaleToSize dimensions.'
-}
-if ($ui -match 'local frameScale = framePiece:GetLooseScale\(\)|frameScale\.x|frameScale\.y|frameScale\.z') {
-    throw 'GetLooseScale must be handled as numeric X/Y/Z return values.'
+if ($ui -match 'inventory_corner\.tex|inventory_filler\.tex|CreateFramePiece|framePiece:|TRASH_FRAME_BORDER|TRASH_FRAME_SIZE|GetLooseScale|SetRotation') {
+    throw 'UI integration must use one native inventory-bar shell instead of rotated frame strips.'
 }
 if ($ui -match 'widgets/inventorybar|inventory\.maxslots|AddEquipSlot') {
     throw 'UI integration must not modify the vanilla inventory layout.'
