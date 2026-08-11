@@ -7,7 +7,8 @@ local NATIVE_SLOT_SIZE = 68
 local NATIVE_SLOT_SCALE = 0.6
 local TRASH_FRAME_SIDE_PADDING = 29
 local TRASH_FRAME_WIDTH = NATIVE_SLOT_SIZE + TRASH_FRAME_SIDE_PADDING * 2
-local TRASH_FRAME_HEIGHT = 150
+local TRASH_FRAME_HEIGHT = NATIVE_SLOT_SIZE
+local TRASH_SLOT_HIGHLIGHT_SCALE = 1.3
 local TRASH_HUD_INSET = 16
 
 local function GetReplicaItem(controls)
@@ -34,6 +35,9 @@ local function ShowTrashSlot(controls)
     controls.trashSlotFrame:Show()
     controls.trashSlot:Show()
     controls.trashSlotRoot:MoveToFront()
+    if controls.hover ~= nil then
+        controls.hover:MoveToFront()
+    end
     RefreshItem(controls)
 end
 
@@ -77,6 +81,8 @@ local function InstallOnControls(controls, client)
         TrashSlotWidget(controls.owner, client.Place, client.Take)
     )
     controls.trashSlot:SetScale(NATIVE_SLOT_SCALE)
+    controls.trashSlot.base_scale = NATIVE_SLOT_SCALE
+    controls.trashSlot.highlight_scale = NATIVE_SLOT_SCALE * TRASH_SLOT_HIGHLIGHT_SCALE
     controls.trashSlot:SetPosition(TRASH_FRAME_WIDTH * 0.5, TRASH_FRAME_HEIGHT * 0.5, 0)
     root:SetPosition(TRASH_HUD_INSET, TRASH_HUD_INSET, 0)
     controls.trashSlotVisible = false
